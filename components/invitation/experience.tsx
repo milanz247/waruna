@@ -1,5 +1,6 @@
 "use client";
 
+import FallingParticles from "@/components/animations/falling-particles";
 import { Illustration } from "@/components/animations/illustration";
 import { useSoundtrack } from "@/components/audio/use-soundtrack";
 import { Languages, Utensils, Martini, ArrowUpRight, Flower2 } from "lucide-react";
@@ -7,6 +8,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { copy } from "@/locales";
 import { wedding, type Language } from "@/config/wedding";
+import WeddingHero from "@/components/sections/hero";
 import WeddingGallery from "@/components/sections/gallery";
 import WeddingRsvp from "@/components/sections/rsvp";
 import { Flourish, Icon, Monogram, SectionHeading } from "@/components/ui/stationery";
@@ -96,12 +98,11 @@ function WeddingSchedule({ text }: { text: Text }) {
   );
 }
 
-export default function WeddingInvitation({ children }: { children: React.ReactNode }) {
+export default function WeddingInvitation() {
   const [language, setLanguage] = useState<Language>("en");
   const [opening, setOpening] = useState<Opening>("closed");
   const [menuOpen, setMenuOpen] = useState(false);
   const { music, paper, playing, setPlaying, toggleSound, beginOpening } = useSoundtrack();
-  const [hasOpened, setHasOpened] = useState(false);
   const heroTitle = useRef<HTMLHeadingElement>(null);
   const openingDialog = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -145,7 +146,6 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
     if (opening === "closed") {
       // Start audio within the gesture so mobile browsers allow playback.
       beginOpening(!skipAnimation);
-      setHasOpened(true);
     }
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setOpening(skipAnimation || reduceMotion ? "revealed" : "opening");
@@ -216,6 +216,8 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
         </section>
       )}
 
+      {revealed && <FallingParticles />}
+
       <div className="invitation-page" inert={!revealed} aria-hidden={!revealed}>
         <a href="#main-content" className="skip-link">{t.skipContent}</a>
         <header className="site-header">
@@ -237,30 +239,7 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
         </header>
 
         <main id="main-content" tabIndex={-1}>
-          <section id="hero" className={`hero ${revealed && hasOpened ? "hero-entered" : ""}`}>
-            <div aria-hidden="true" className="hero-petals"><span /><span /><span /></div>
-            <div className="page-width hero-grid">
-              <div className="hero-content">
-                <Flourish />
-                <p className="eyebrow hero-kicker">{t.tagline}</p>
-                <h1 ref={heroTitle} tabIndex={-1} lang="en" translate="no" className="hero-names">
-                  <span>{wedding.couple.shortNames[0]}</span>
-                  <span className="hero-ampersand">&amp;</span>
-                  <span>{wedding.couple.shortNames[1]}</span>
-                </h1>
-                <p className="hero-invite">{t.invite}</p>
-                <div className="hero-date">
-                  <time dateTime={wedding.date}>{t.date}</time>
-                  <p>{wedding.location}</p>
-                </div>
-                <div className="hero-actions">
-                  <a href="#rsvp" className="button button-primary">{t.heroRsvp} <Icon name="arrow" /></a>
-                  <a href={wedding.calendar} download className="button button-outline"><Icon name="calendar" />{t.calendar}</a>
-                </div>
-              </div>
-              {children}
-            </div>
-          </section>
+          <WeddingHero text={t} active={revealed} titleRef={heroTitle} />
 
           {wedding.sections.countdown && <Countdown text={t} />}
 
@@ -291,12 +270,21 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
               <div className="page-width">
                 <SectionHeading title={t.storyTitle} subtitle={t.storySubtitle} />
                 <ol className="story-list">
-                  {t.story.map((chapter) => (
+                  {t.story.map((chapter, index) => (
                     <li key={chapter.year}>
-                      <span className="timeline-dot" aria-hidden="true" />
-                      <p className="eyebrow">{chapter.year}</p>
-                      <h3>{chapter.title}</h3>
-                      <p>{chapter.desc}</p>
+                      <div className={index === 0 ? "story-art story-art-botanical" : "story-art"}>
+                        <Image
+                          src={index === 0 ? "/artwork/watercolor-jasmine.webp" : index === 1 ? wedding.images.portrait : wedding.images.lotus}
+                          alt={index === 1 ? wedding.couple.names : ""}
+                          fill sizes="(min-width: 760px) 470px, 90vw"
+                        />
+                      </div>
+                      <div className="story-copy">
+                        <Flourish />
+                        <p className="eyebrow">{chapter.year}</p>
+                        <h3>{chapter.title}</h3>
+                        <p>{chapter.desc}</p>
+                      </div>
                     </li>
                   ))}
                 </ol>
@@ -305,6 +293,7 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
           )}
 
           <WeddingDetails text={t} />
+          <WeddingRsvp language={language} />
           {wedding.sections.schedule && <WeddingSchedule text={t} />}
 
           <section id="venue" className="section venue-section" data-reveal>
@@ -338,7 +327,6 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
           </section>
 
           {wedding.sections.gallery && <WeddingGallery language={language} />}
-          <WeddingRsvp language={language} />
         </main>
 
         <footer className="site-footer">

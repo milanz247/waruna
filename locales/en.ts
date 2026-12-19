@@ -8,7 +8,7 @@ export const en = {
     coupleMessage: "We are so happy to share this day with the people we love. Thank you for being part of our story.",
     portraitCaption: "Upeksha and Sam",
     illustrationCaption: "Wedding illustration",
-    galleryIntro: "A few keepsakes",
+    galleryTitle: "Our Beautiful Moments",
     withLove: "With love,",
     close: "Close",
     previous: "Previous image",

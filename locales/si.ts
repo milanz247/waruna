@@ -7,7 +7,7 @@ export const si = {
     coupleMessage: "අප ආදරය කරන ඔබ සමඟ මෙම දිනය සැමරීමට ලැබීම අපට සතුටකි. අපගේ කතාවේ කොටසක් වීම ගැන ස්තූතියි.",
     portraitCaption: "උපේක්ෂා සහ සෑම්",
     illustrationCaption: "මංගල සිතුවම",
-    galleryIntro: "සොඳුරු මතක සටහන්",
+    galleryTitle: "අපේ සොඳුරු මතක",
     withLove: "ආදරයෙන්,",
     close: "වසන්න",
     previous: "පෙර රූපය",

@@ -5,6 +5,25 @@ const start = "2027-01-30T17:00:00+05:30";
 const address = "316 Ethul Kotte Road, Battaramulla";
 const venue = "Waters Edge";
 
+const images = {
+  portrait: "/images/Sam%20%26%20Upeksha.webp",
+  illustration: "/images/Gemini_Generated_Image_u5pgxou5pgxou5pg.webp",
+  lotus: "/artwork/lotus.webp",
+};
+
+export type GalleryImage = {
+  src: string;
+  width: number;
+  height: number;
+  caption: Record<Language, string>;
+  featured?: boolean;
+};
+
+const gallery: GalleryImage[] = [
+    { src: images.portrait, width: 1800, height: 2400, caption: { en: "Upeksha and Sam", si: "උපේක්ෂා සහ සෑම්" }, featured: true },
+    { src: images.illustration, width: 1024, height: 1024, caption: { en: "Wedding illustration", si: "මංගල සිතුවම" } },
+];
+
 export const wedding = {
   couple: { bride: "Pabasara Upeksha", groom: "Sam Ernstsson", shortNames, names: shortNames.join(" & "), monogram: ["U", "S"] },
   date: start.slice(0, 10),
@@ -15,11 +34,8 @@ export const wedding = {
   calendar: "/Upeksha_and_Sam_Wedding.ics",
   location: "Battaramulla, Sri Lanka",
   sections: { countdown: true, couple: true, story: true, schedule: true, gallery: true, contacts: true },
-  images: {
-    portrait: "/images/Sam%20%26%20Upeksha.webp",
-    illustration: "/images/Gemini_Generated_Image_u5pgxou5pgxou5pg.webp",
-    lotus: "/artwork/lotus.webp",
-  },
+  images,
+  gallery,
   audio: {
     music: "/audio/a-thousand-years.mp3",
     paper: "/audio/envelope-paper.wav",

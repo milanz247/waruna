@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 39">
+  <defs>
+    <linearGradient id="rose" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#e6aea7"/>
+      <stop offset="1" stop-color="#9f424f"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#rose)" d="M21 37C4 30 1 20 3 11 5 1 15-1 20 6c8-5 14 2 12 11-2 8-9 11-11 20Z"/>
+  <path d="M20 7c2 9-3 16 1 28" fill="none" stroke="#fff1e9" stroke-opacity=".4"/>
+</svg>
