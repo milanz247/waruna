@@ -1,4 +1,4 @@
-import { wedding } from "../wedding-content";
+import { wedding } from "@/config/wedding";
 
 function calendarDate(date: string) {
   return new Date(date).toISOString().replaceAll(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");

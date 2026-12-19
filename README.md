@@ -1,37 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ceylon Elegance · Upeksha & Sam
 
-## Getting Started
+A bilingual App Router invitation for 30 January 2027. Use Node 22 LTS and npm.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Run `npm ci`. Copy `.env.example` to `.env.local` if it does not exist. Set WEB3FORMS_ACCESS_KEY to the existing Web3Forms key and GOOGLE_SHEETS_WEBHOOK_URL to the deployed Apps Script URL ending in /exec. Keep both server-only. Restart after changes.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run `npm run dev` and visit http://localhost:3000. Run `npm run lint`, `npx tsc --noEmit`, then `npm run build` and `npm start` for production.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Import the project root into Vercel with the Next.js preset. Set both environment variables for production and redeploy the updated revision. For Node hosting run the production commands above behind HTTPS. Keep the server running for the Sheets backup. Static export cannot run this RSVP route. Use app/icon.svg as the browser icon. Remove the old app/favicon.ico if merging into an older checkout.
 
-## Learn More
+POST /api/rsvp validates the guest, participation, message and language. Without both settings it returns 503. Web3Forms confirmation triggers a separate Sheets backup. Check server logs for backup failures. Use mocked HTTP responses during tests to avoid sending invitations or changing guest data.
 
-To learn more about Next.js, take a look at the following resources:
+## Editing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edit config/wedding.ts for couple, optional sections, venue, contacts, media, and calendar timestamps. Keep the +05:30 offset. The event runs from 5 pm to midnight in Colombo. The Poruwa time on the timeline is 5:38 pm. Update matching display text, story and schedule in locales/en.ts and locales/si.ts. Design tokens are in app/globals.css.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# waruna
+The portrait and illustration are distinct WebP files in public/images. The local recording is included as supplied. Confirm permission for public playback before publishing. Font licenses are in public/fonts. The botanical artwork, paper, seal and envelope are in public/artwork and public/svg. Editorial references include [Bliss & Bone](https://blissandbone.com/resources/examples-of-wedding-websites) and [Paperless Post](https://www.paperlesspost.com/wedding).

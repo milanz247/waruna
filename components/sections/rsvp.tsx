@@ -1,16 +1,10 @@
 "use client";
 
-import Script from "next/script";
+
 import { useRef, useState, type FormEvent } from "react";
-import { copy, wedding, type Language } from "./wedding-content";
-import { Icon, SectionHeading } from "./wedding-ui";
-
-const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbwr_u70SbZFi3wCnJM8mAaSmXYFY1TG5nxi_cHjVDE7CPBajMjfm4DRQYYHwQsGlFeObg/exec";
-
-type ConfettiWindow = Window & {
-  confetti?: (options: { particleCount: number; spread: number; origin: { y: number }; colors: string[]; scalar: number }) => void;
-};
+import { copy } from "@/locales";
+import { wedding, type Language } from "@/config/wedding";
+import { Icon, SectionHeading } from "@/components/ui/stationery";
 
 export default function WeddingRsvp({ language }: { language: Language }) {
   const t = copy[language];
@@ -26,15 +20,12 @@ export default function WeddingRsvp({ language }: { language: Language }) {
 
     const guest = Object.fromEntries(new FormData(event.currentTarget));
     try {
-      const response = await fetch(WEB3FORMS_URL, {
+      const response = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           ...guest,
           Language: language,
-          access_key: "d0ae00f2-d902-4fd5-a97b-add7af7d9036",
-          subject: "New Wedding RSVP Confirmation!",
-          from_name: wedding.couple.names + " Wedding Site",
         }),
       });
       const result = await response.json().catch(() => null);
@@ -44,16 +35,6 @@ export default function WeddingRsvp({ language }: { language: Language }) {
       }
 
       setState("success");
-      // Apps Script can parse the JSON body from e.postData.contents.
-      void fetch(GOOGLE_SHEETS_URL, {
-        method: "POST",
-        mode: "no-cors",
-        keepalive: true,
-        body: JSON.stringify({ ...guest, Language: language }),
-      }).catch(() => console.error("Google Sheets RSVP backup failed"));
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        (window as ConfettiWindow).confetti?.({ particleCount: 25, spread: 50, origin: { y: 0.65 }, colors: ["#C6A36A", "#E8DDCF", "#74806B"], scalar: 0.75 });
-      }
     } catch {
       setState("networkError");
     } finally {
@@ -80,7 +61,6 @@ export default function WeddingRsvp({ language }: { language: Language }) {
 
   return (
     <section id="rsvp" className="section rsvp-section" data-reveal>
-      <Script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" strategy="lazyOnload" />
       <div className="rsvp-card">
         <SectionHeading title={t.rsvpTitle} subtitle={t.rsvpSubtitle}><p>{t.rsvpDescription}</p></SectionHeading>
 
@@ -94,7 +74,7 @@ export default function WeddingRsvp({ language }: { language: Language }) {
           <form ref={formRef} onSubmit={handleSubmit} className="rsvp-form">
             <div>
               <label htmlFor="guestName">{t.guestName}</label>
-              <input id="guestName" name="Guest Name" autoComplete="name" required placeholder={t.guestPlaceholder} />
+              <input id="guestName" name="Guest Name" autoComplete="name" maxLength={150} pattern=".*\S.*" required placeholder={t.guestPlaceholder} />
             </div>
             <div>
               <label htmlFor="participation">{t.participation}</label>
@@ -106,7 +86,7 @@ export default function WeddingRsvp({ language }: { language: Language }) {
             </div>
             <div>
               <label htmlFor="greetings">{t.greetings}</label>
-              <textarea id="greetings" name="Greetings Message" rows={4} placeholder={t.greetingsPlaceholder} />
+              <textarea id="greetings" name="Greetings Message" rows={4} maxLength={3000} placeholder={t.greetingsPlaceholder} />
             </div>
 
             {(state === "rsvpError" || state === "networkError") && (

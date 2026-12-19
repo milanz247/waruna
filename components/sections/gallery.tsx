@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { copy, wedding, type Language } from "./wedding-content";
-import { Icon, SectionHeading } from "./wedding-ui";
+import { copy } from "@/locales";
+import { wedding, type Language } from "@/config/wedding";
+import { Icon, SectionHeading } from "@/components/ui/stationery";
 
 export default function WeddingGallery({ language }: { language: Language }) {
   const t = copy[language];

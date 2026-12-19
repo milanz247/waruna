@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { wedding } from "./wedding-content";
+
 
 const strokes = {
   arrow: <><path d="M4 12h15m-6-6 6 6-6 6" /></>,
@@ -25,9 +25,15 @@ export function Icon({ name, className }: { name: keyof typeof strokes; classNam
   return <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round">{strokes[name]}</svg>;
 }
 
-export function Monogram({ className = "" }: { className?: string }) {
-  const [first, second] = wedding.couple.monogram;
-  return <span className={`monogram ${className}`} aria-hidden="true"><span>{first}</span><span>{second}</span></span>;
+export function Monogram() {
+  return (<svg aria-hidden="true" className="monogram" viewBox="0 0 96 96" fill="none">
+  <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M15 38C4 23 25 11 39 16c14 5 3 24-5 36-8 12-8 21 1 21 13 0 23-20 35-43M68 31c-11 18-18 34-14 41 3 5 12 4 19-3"/>
+    <path d="M80 34c9-7-3-16-14-10-15 7-19 17-12 23 7 6 20 4 23 14 5 18-34 29-47 16-6-6-2-11 4-13"/>
+    <path d="M34 52c8-2 23 3 35-2" strokeWidth="1"/>
+    <path d="M17 46c-4 5-5 11-3 16m67-15c5-1 8-5 8-9" strokeWidth="1"/>
+  </g>
+</svg>);
 }
 
 export function Flourish() {

@@ -1,15 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  rewrites() {
-    return {
-      beforeFiles: [{ source: "/", destination: "/index.html" }],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
+  devIndicators: false,
   experimental: {
     agentFeedback: true,
+    useTypeScriptCli: false,
   },
   cacheComponents: true,
   partialPrefetching: true,
