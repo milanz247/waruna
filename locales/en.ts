@@ -62,6 +62,7 @@ export const en = {
     rsvpTitle: "R.S.V.P.",
     rsvpDescription: "Please confirm your presence and leave us a message",
     guestName: "Guest Name",
+    invitedNameHint: "This name comes from your invitation link.",
     guestPlaceholder: "Enter your full name",
     participation: "Participation Confirmation",
     choose: "Please select an option",

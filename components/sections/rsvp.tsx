@@ -9,6 +9,7 @@ import { Icon, SectionHeading } from "@/components/ui/stationery";
 export default function WeddingRsvp({ language, guestName = "" }: { language: Language; guestName?: string }) {
   const t = copy[language];
   const [editedName, setEditedName] = useState<string>();
+  const nameIsPersonalized = Boolean(guestName);
   const formRef = useRef<HTMLFormElement>(null);
   const submitting = useRef(false);
   const [state, setState] = useState<"idle" | "sending" | "success" | "rsvpError" | "networkError">("idle");
@@ -26,6 +27,7 @@ export default function WeddingRsvp({ language, guestName = "" }: { language: La
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           ...guest,
+          ...(nameIsPersonalized ? { "Guest Name": guestName } : {}),
           Language: language,
         }),
       });
@@ -47,7 +49,7 @@ export default function WeddingRsvp({ language, guestName = "" }: { language: La
     if (!formRef.current) return;
 
     const fields = new FormData(formRef.current);
-    const name = String(fields.get("Guest Name") ?? "").trim();
+    const name = guestName || String(fields.get("Guest Name") ?? "").trim();
     const status = String(fields.get("Participation Status") ?? "");
     const greetings = String(fields.get("Greetings Message") ?? "").trim();
     const message = [
@@ -75,7 +77,14 @@ export default function WeddingRsvp({ language, guestName = "" }: { language: La
           <form ref={formRef} onSubmit={handleSubmit} className="rsvp-form">
             <div>
               <label htmlFor="guestName">{t.guestName}</label>
-              <input id="guestName" name="Guest Name" value={editedName ?? guestName} onChange={(event) => setEditedName(event.currentTarget.value)} autoComplete="name" maxLength={150} pattern=".*\S.*" required placeholder={t.guestPlaceholder} />
+              <input id="guestName" name="Guest Name"
+                value={nameIsPersonalized ? guestName : (editedName ?? "")}
+                onChange={(event) => setEditedName(event.currentTarget.value)}
+                readOnly={nameIsPersonalized}
+                aria-describedby={nameIsPersonalized ? "rsvp-invited-name" : undefined}
+                autoComplete={nameIsPersonalized ? "off" : "name"}
+                maxLength={150} pattern=".*\S.*" required={!nameIsPersonalized} placeholder={t.guestPlaceholder} />
+              {nameIsPersonalized && <p id="rsvp-invited-name" className="invite-field-hint">{t.invitedNameHint}</p>}
             </div>
             <div>
               <label htmlFor="participation">{t.participation}</label>

@@ -621,8 +621,23 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .guest-dedication span { font-size: .75rem; letter-spacing: .13em; text-transform: uppercase; }
 .guest-dedication bdi { font: 600 clamp(1.2rem, 4vw, 1.7rem)/1.28 var(--heading); overflow-wrap: anywhere; }
 :lang(si) .guest-dedication bdi { font: 500 1.05rem/1.5 var(--sinhala); }
-.hero .guest-dedication { color: var(--ivory); margin-top: 0; }
-.hero .guest-dedication span { color: var(--gold-light); }
+.hero .guest-dedication {
+  display: grid;
+  gap: .14rem;
+  margin-top: 0;
+  color: var(--ivory);
+  font: 600 clamp(1.9rem, 5.1vw, 2.9rem)/1.1 var(--heading);
+}
+.hero .guest-dedication span {
+  color: var(--gold-light);
+  font-size: clamp(1.35rem, 3.7vw, 1.9rem);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.hero .guest-dedication bdi { font: inherit; }
+.hero:lang(si) .guest-dedication {
+  font: 500 clamp(1.45rem, 4vw, 2.05rem)/1.4 var(--sinhala);
+}
 .wedding-chapter { background: var(--blush-wash); padding-block: clamp(2.7rem, 6vw, 4.2rem); text-align: center; }
 .wedding-chapter h2 { margin: .6rem 0 .75rem; color: var(--burgundy); }
 .wedding-chapter p { color: var(--cocoa-soft); }

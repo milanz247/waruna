@@ -62,6 +62,7 @@ export const si = {
     rsvpTitle: "පැමිණීම ස්ථිර කරන්න",
     rsvpDescription: "කරුණාකර ඔබගේ පැමිණීම සහ සුබපැතුම් අප වෙත යොමු කරන්න",
     guestName: "ඔබගේ නම",
+    invitedNameHint: "මෙම නම ඔබගේ ආරාධනා සබැඳියෙන් ලබාගෙන ඇත.",
     guestPlaceholder: "ඔබගේ සම්පූර්ණ නම ඇතුළත් කරන්න",
     participation: "පැමිණීම ස්ථිර කිරීම",
     choose: "කරුණාකර තේරීමක් කරන්න",

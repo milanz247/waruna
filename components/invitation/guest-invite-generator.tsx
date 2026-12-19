@@ -195,6 +195,10 @@ export default function GuestInviteGenerator({ productionUrl, authEnabled }: Gen
               value={guestInput}
               onChange={(event) => {
                 setGuestInput(event.currentTarget.value);
+                setGeneratedGuest("");
+                setGeneratedUrl("");
+                setFeedback("");
+                setCopiedTarget(null);
                 if (error) setError("");
               }}
               maxLength={MAX_GUEST_NAME_LENGTH + 10}

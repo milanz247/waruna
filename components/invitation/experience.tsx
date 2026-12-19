@@ -308,7 +308,7 @@ export default function WeddingInvitation({ photos, initialGuest = "" }: { photo
           )}
 
           <WeddingDetails text={t} language={language} />
-          <WeddingRsvp language={language} guestName={rsvpName} />
+          <WeddingRsvp key={rsvpName} language={language} guestName={rsvpName} />
           {wedding.sections.schedule && <WeddingSchedule text={t} language={language} />}
 
           <section id="venue" className="section venue-section" data-reveal>
