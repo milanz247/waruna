@@ -42,11 +42,24 @@ for (const filename of files) {
 const placeholder = await readFile(publicPath(images.artwork.storyPlaceholder));
 const storyPlaceholders = [];
 const sizes = {};
-for (const [key, url] of Object.entries({ couple: images.couple, venue: images.venue, ...images.story })) {
+for (const [key, url] of Object.entries({ venue: images.venue, ...images.story })) {
   const contents = await readFile(publicPath(url));
   const { width, height } = (await sharp(contents).metadata()).autoOrient;
   sizes[key] = { width, height };
   if (key in images.story && contents.equals(placeholder)) storyPlaceholders.push(key);
+}
+
+const encounterPortraits = { upeksha: null, sam: null };
+for (const [person, url] of Object.entries(images.firstEncounter)) {
+  try {
+    const { autoOrient, format } = await sharp(await readFile(publicPath(url))).metadata();
+    if (format !== "webp" || !autoOrient.width || !autoOrient.height) {
+      throw new Error("Expected a WebP portrait");
+    }
+    encounterPortraits[person] = autoOrient;
+  } catch (error) {
+    if (error?.code !== "ENOENT") console.warn(`First Encounter skipped unreadable portrait: ${url}`);
+  }
 }
 
 await sharp(publicPath(images.hero)).autoOrient()
@@ -54,5 +67,5 @@ await sharp(publicPath(images.hero)).autoOrient()
   .jpeg({ quality: 83, mozjpeg: true })
   .toFile(publicPath(images.sharing));
 
-await writeFile(path.join(output, "photos.json"), JSON.stringify({ gallery, storyPlaceholders, sizes }, null, 2) + "\n");
+await writeFile(path.join(output, "photos.json"), JSON.stringify({ gallery, storyPlaceholders, sizes, encounterPortraits }, null, 2) + "\n");
 console.log(`Gallery catalogued ${gallery.length} image(s).`);

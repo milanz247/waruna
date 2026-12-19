@@ -11,6 +11,7 @@ import { images, type PhotoManifest } from "@/config/images";
 import { wedding, type Language } from "@/config/wedding";
 import WeddingHero from "@/components/sections/hero";
 import { useGuestInvitation } from "@/hooks/use-guest-invitation";
+import FirstEncounter from "@/components/sections/first-encounter";
 import WeddingGuestbook from "@/components/sections/guestbook";
 import WeddingGallery from "@/components/gallery/gallery";
 import WeddingRsvp from "@/components/sections/rsvp";
@@ -266,20 +267,6 @@ export default function WeddingInvitation({ photos, initialGuest = "" }: { photo
             </section>
           )}
 
-          <section className="section invitation-note" data-reveal>
-            <div className="page-width invitation-note-inner">
-              <div className="note-image"><Image src={images.couple} alt={t.portraitCaption} {...photos.sizes.couple} sizes="(min-width: 760px) 490px, 92vw" /></div>
-              <div className="note-copy">
-                <Flourish />
-                <p className="eyebrow">{t.tagline}</p>
-                <h2>{language === "en" ? "Two Worlds, One Love" : "සාදර ඇරයුමයි!"}</h2>
-                {guest && <p className="note-salutation">{t.guestGreeting} <bdi>{guest}</bdi>,</p>}
-                <p>{t.coupleMessage}</p>
-                <a href="#details" className="text-link">{t.detailsTitle} <Icon name="arrow" /></a>
-              </div>
-            </div>
-          </section>
-
           {wedding.sections.couple && (
             <section id="couple" className="section couple-section" data-reveal>
               <div className="page-width">
@@ -294,7 +281,10 @@ export default function WeddingInvitation({ photos, initialGuest = "" }: { photo
               <div className="page-width">
                 <SectionHeading title={t.storyTitle} subtitle={t.storySubtitle} />
                 <ol className="story-list">
-                  {wedding.story[language].map((chapter) => (
+                  {wedding.story[language].map((chapter) => chapter.image === "firstEncounter" ? (
+                    <FirstEncounter key={chapter.image} chapter={chapter} photos={photos.encounterPortraits}
+                      missingPortraitsLabel={t.storyPlaceholder} />
+                  ) : (
                     <li key={chapter.image}>
                       <div>
                         <div className="story-art">
@@ -370,7 +360,7 @@ export default function WeddingInvitation({ photos, initialGuest = "" }: { photo
 
         <footer className="site-footer">
           <div className="page-width footer-inner" data-reveal>
-            <Monogram /><p className="eyebrow" lang="en">Two Worlds, One Love</p>
+            <Monogram />
             <h2>{t.footer}</h2>
             <p className="eyebrow">{t.withLove}</p>
             <p className="footer-signature" lang="en" translate="no">{wedding.couple.names}</p>

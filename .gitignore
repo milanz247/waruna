@@ -45,3 +45,6 @@ next-env.d.ts
 # Generated from the public gallery directory by npm scripts
 /config/generated/
 /public/images/hero/share.jpg
+
+# Windows download metadata
+*:Zone.Identifier

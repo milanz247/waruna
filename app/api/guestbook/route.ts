@@ -2,6 +2,8 @@ import { wedding } from "@/config/wedding";
 import { plainText } from "@/lib/invitation";
 
 export async function POST(request: Request) {
+  if (!wedding.invitation.guestbook) return new Response(null, { status: 404 });
+
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) {
     return Response.json({ success: false }, { status: 403 });

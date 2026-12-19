@@ -9,8 +9,8 @@ Keep the filename, casing and WebP format. Dimensions are recommendations in pix
 | File under `public/images/` | Purpose | Recommended dimensions |
 | --- | --- | --- |
 | `hero/wedding-illustration.webp` | Cinematic hero, envelope reveal and source for the automatic share card | 1600 × 1600 |
-| `couple/two-worlds-one-love.webp` | Two Worlds, One Love introduction | 1350 × 1800 |
-| `story/first-encounter.webp` | First Encounter | 1500 × 1200 |
+| `story/first-encounter/upeksha.webp` | Upeksha’s individual First Encounter portrait | 900 × 1200 |
+| `story/first-encounter/sam.webp` | Sam’s individual First Encounter portrait | 900 × 1200 |
 | `story/our-journey.webp` | Our Journey | 1350 × 1800 |
 | `story/the-proposal.webp` | The Proposal | 1500 × 1200 |
 | `venue/venue.webp` | Waters Edge artwork or venue photo | 1280 × 720 |
@@ -19,7 +19,7 @@ Keep the filename, casing and WebP format. Dimensions are recommendations in pix
 | `artwork/handmade-paper.webp` | Paper texture | 1200 × 900 |
 | `artwork/story-placeholder.webp` | Reference used to recognize the empty story slots | 1200 × 960 |
 
-First Encounter and The Proposal currently have neutral stationery placeholders. Their labels disappear automatically when you replace the two files. The introduction and Our Journey use the same available couple portrait in independent slots. The original photo, illustration and recording are preserved in `content/`. The venue artwork is a watercolor of the [Waters Edge exterior](https://www.tripadvisor.com/Restaurant_Review-g293962-d2664837-Reviews-Waters_Edge-Colombo_Western_Province.html).
+First Encounter shows initials until you add the two individual portraits. Use portrait-oriented WebP files and restart the preview or redeploy after adding them. Our Journey uses the supplied couple portrait. The original photo, illustration and recording are preserved in `content/`. The venue artwork is a watercolor of the [Waters Edge exterior](https://www.tripadvisor.com/Restaurant_Review-g293962-d2664837-Reviews-Waters_Edge-Colombo_Western_Province.html).
 
 ### Add or remove gallery photographs
 
@@ -43,6 +43,8 @@ Restart `npm run dev` after photo changes. Production always needs a rebuild and
 Use Node.js 22.18 or newer. Run `npm ci` and `npm run dev`, then open http://localhost:3000. Run `npm run typecheck`, `npm run lint` and `npm run build` for release checks. Run `npm start` to preview the production build.
 
 For live RSVP delivery, copy `.env.example` to `.env.local` and set the existing values for `WEB3FORMS_ACCESS_KEY` and `GOOGLE_SHEETS_WEBHOOK_URL`. Use `GUESTBOOK_WEB3FORMS_ACCESS_KEY` for a separate private wish inbox, or leave it blank to use the existing Web3Forms destination. Set `INVITE_GUEST_PASSWORD` to password-protect `/invite-guest` for organizers, and optionally set `SITE_URL` / `NEXT_PUBLIC_SITE_URL` to override the production link origin. Keep credentials in the environment. Use mocked submissions during development.
+
+The app sends RSVP data independently to Web3Forms and the Google Sheets Apps Script deployment. Set `GOOGLE_SHEETS_WEBHOOK_URL` to the deployed `https://script.google.com/macros/s/…/exec` address. A successful delivery to either destination is accepted. Check server logs for failures on the other destination. Apply the same environment setting in Vercel and redeploy if the production variable changes.
 
 ## Deploy to Vercel
 

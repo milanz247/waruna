@@ -43,9 +43,7 @@ export default function WeddingHero({ text, active, titleRef, guest, phase, show
         animate={active ? "visible" : "waiting"}>
         <motion.div className="hero-kicker" variants={reveal} custom={0.18}>
           <Flourish />
-          {guest
-            ? <p className="guest-dedication"><span>{text.guestGreeting}</span> <bdi>{guest},</bdi></p>
-            : <p className="eyebrow">{text.tagline}</p>}
+          {guest && <p className="guest-dedication"><span>{text.guestGreeting}</span> <bdi>{guest},</bdi></p>}
         </motion.div>
         <h1 id="hero-title" ref={titleRef} tabIndex={-1} lang="en" translate="no" className="hero-names">
           <motion.span variants={reveal} custom={0.36}>{wedding.couple.bride}</motion.span>

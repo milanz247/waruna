@@ -3,11 +3,13 @@ import type { Language } from "./wedding";
 export const images = {
   hero: "/images/hero/wedding-illustration.webp",
   sharing: "/images/hero/share.jpg",
-  couple: "/images/couple/two-worlds-one-love.webp",
   story: {
-    firstEncounter: "/images/story/first-encounter.webp",
     ourJourney: "/images/story/our-journey.webp",
     theProposal: "/images/story/the-proposal.webp",
+  },
+  firstEncounter: {
+    upeksha: "/images/story/first-encounter/upeksha.webp",
+    sam: "/images/story/first-encounter/sam.webp",
   },
   venue: "/images/venue/venue.webp",
   galleryFolder: "/images/gallery",
@@ -19,12 +21,13 @@ export const images = {
 };
 
 export type GalleryImage = { filename: string; src: string; width: number; height: number };
-export type StoryImageKey = keyof typeof images.story;
+export type StoryImageKey = "firstEncounter" | keyof typeof images.story;
 export type Dimensions = { width: number; height: number };
 export type PhotoManifest = {
   gallery: GalleryImage[];
   storyPlaceholders: string[];
-  sizes: Record<"couple" | "venue" | StoryImageKey, Dimensions>;
+  sizes: Record<"venue" | keyof typeof images.story, Dimensions>;
+  encounterPortraits: Record<keyof typeof images.firstEncounter, Dimensions | null>;
 };
 
 // Optional display captions. Everything in the gallery folder appears without an entry here.

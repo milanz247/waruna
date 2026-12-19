@@ -20,7 +20,7 @@ export const wedding = {
   calendar: "/Upeksha_and_Sam_Wedding.ics",
   location: "Battaramulla, Sri Lanka",
   town: "Battaramulla",
-  sections: { countdown: true, couple: true, story: true, schedule: true, gallery: true, contacts: true },
+  sections: { countdown: true, couple: true, story: true, schedule: true, gallery: false, contacts: true },
   story: {
     en: [
       { image: "firstEncounter", year: "Spring 2025", title: "First Encounter", desc: "A chance meeting that ignited a deep connection and unforgettable conversations." },
@@ -59,7 +59,7 @@ export const wedding = {
       si: { title: "සන්ධ්‍යා සාදය", subtitle: "රාත්‍රී භෝජන සංග්‍රහය සහ සංගීතය", time: "ප.ව. 7:00 - මධ්‍යම රාත්‍රී 12:00" },
     },
   },
-  invitation: { prefillRsvp: true, guestInformation: true, guestbook: true },
+  invitation: { prefillRsvp: true, guestInformation: false, guestbook: false },
   effects: { fallingPetals: true, ambientDecorations: true },
   rsvp: { endpoint: "/api/rsvp", web3formsEndpoint: "https://api.web3forms.com/submit" },
   audio: {
