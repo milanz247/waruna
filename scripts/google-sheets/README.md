@@ -1,6 +1,8 @@
 # Add Guest Count to the existing RSVP sheet
 
-The invitation sends a numeric `Guest Count` in the existing JSON payload. If the Apps Script writes a fixed array of columns, add the companion [guest-count.gs](guest-count.gs) to that same Apps Script project.
+The invitation sends a numeric `Guest Count` in the existing JSON payload. It also sends the count as text in `Language` so new RSVPs populate the existing **Language** column. A declined RSVP sends `"0"` there to preserve zero when Apps Script uses an empty-value fallback. Web3Forms still receives the actual language code.
+
+To migrate to a dedicated column later, add [guest-count.gs](guest-count.gs) to the same Apps Script project and remove the `Language` override from the Sheets request in `app/api/rsvp/route.ts`.
 
 1. In the existing `doPost(e)`, keep its JSON parsing, sheet selection, and response. Replace its RSVP append call with the helper call below. Pass the parsed JSON object and the same array of values the script already writes.
 

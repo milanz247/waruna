@@ -35,7 +35,8 @@ async function saveToSheet(guest: Guest, endpoint: URL) {
   const result = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    body: JSON.stringify(guest),
+    // A text zero survives the Apps Script's empty-value fallback.
+    body: JSON.stringify({ ...guest, Language: String(guest["Guest Count"]) }),
     signal: AbortSignal.timeout(10000),
   });
   if (!result.ok) return "HTTP " + result.status;
