@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:upeksha-sam-wedding-20270130
+DTSTAMP:20261219T000000Z
+DTSTART:20270130T113000Z
+DTEND:20270130T183000Z
+SUMMARY:Wedding of Upeksha & Sam
+DESCRIPTION:Join us to celebrate the wedding of Upeksha & Sam!
+LOCATION:Waters Edge\, Battaramulla
+END:VEVENT
+END:VCALENDAR
