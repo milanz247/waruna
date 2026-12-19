@@ -35,6 +35,7 @@ function Countdown({ text }: { text: Text }) {
     <section id="countdown" className="countdown-section">
       <div className="page-width countdown-inner" data-reveal>
         <h2>{text.countdown}</h2>
+        <Flourish />
         <dl className="countdown-grid">
           {text.units.map((unit, index) => (
             <div key={unit}>
@@ -152,8 +153,8 @@ export default function WeddingInvitation() {
   }
 
   const soundLabel = playing ? t.pauseMusic : t.playMusic;
-  const soundButton = wedding.audio.music && (
-    <button type="button" className="icon-button" onClick={toggleSound} aria-label={soundLabel} title={soundLabel}>
+  const soundButton = (floating = false) => wedding.audio.music && (
+    <button type="button" className={floating ? "icon-button music-floating" : "icon-button"} onClick={toggleSound} aria-label={soundLabel} title={soundLabel}>
       <Icon name={playing ? "volume" : "mute"} />
     </button>
   );
@@ -185,12 +186,12 @@ export default function WeddingInvitation() {
             if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
           }}
         >
-          <Image className="jasmine sprig-left" src="/artwork/watercolor-jasmine.webp" alt="" width={770} height={645} loading="eager" />
-          <Image className="jasmine sprig-right" src="/artwork/watercolor-jasmine.webp" alt="" width={770} height={645} loading="eager" />
+          <Image className="opening-floral sprig-left" src="/artwork/eternal-roses.webp" alt="" width={850} height={638} sizes="(max-width: 520px) 60vw, 44vw" loading="eager" />
+          <Image className="opening-floral sprig-right" src="/artwork/eternal-roses.webp" alt="" width={850} height={638} sizes="(max-width: 520px) 60vw, 44vw" loading="eager" />
           {opening === "opening" && <Illustration />}
           <div className="hero-petals" aria-hidden="true"><span /><span /><span /></div>
           <div className="opening-border" aria-hidden="true" />
-          <div className="opening-tools">{languageButton}{soundButton}</div>
+          <div className="opening-tools">{languageButton}{soundButton()}</div>
           <div className="opening-layout page-width">
             <div className="opening-content">
               <div className="opening-heading"><Flourish />
@@ -230,7 +231,6 @@ export default function WeddingInvitation() {
             </nav>
             <div className="header-controls">
               {languageButton}
-              {soundButton}
               <button ref={menuButton} type="button" className="icon-button menu-toggle" aria-label={t.menu} aria-controls="wedding-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
                 <Icon name={menuOpen ? "close" : "menu"} />
               </button>
@@ -249,7 +249,7 @@ export default function WeddingInvitation() {
               <div className="note-copy">
                 <Flourish />
                 <p className="eyebrow">{t.tagline}</p>
-                <h2>{language === "en" ? "A Love Story Without Borders" : "සාදර ඇරයුමයි!"}</h2>
+                <h2>{language === "en" ? "Two Worlds, One Love" : "සාදර ඇරයුමයි!"}</h2>
                 <p>{t.coupleMessage}</p>
                 <a href="#details" className="text-link">{t.detailsTitle} <Icon name="arrow" /></a>
               </div>
@@ -274,7 +274,7 @@ export default function WeddingInvitation() {
                     <li key={chapter.year}>
                       <div className={index === 0 ? "story-art story-art-botanical" : "story-art"}>
                         <Image
-                          src={index === 0 ? "/artwork/watercolor-jasmine.webp" : index === 1 ? wedding.images.portrait : wedding.images.lotus}
+                          src={index === 0 ? "/artwork/eternal-roses.webp" : index === 1 ? wedding.images.portrait : wedding.images.lotus}
                           alt={index === 1 ? wedding.couple.names : ""}
                           fill sizes="(min-width: 760px) 470px, 90vw"
                         />
@@ -306,7 +306,7 @@ export default function WeddingInvitation() {
                   <h3>{wedding.venue}</h3>
                   <p>{wedding.address}</p>
                   <p>{t.venueDescription}</p>
-                  <a href={wedding.originalMap} target="_blank" rel="noopener noreferrer" className="button button-outline">{t.openMaps} <Icon name="arrow" /></a>
+                  <a href={wedding.originalMap} target="_blank" rel="noopener noreferrer" className="button button-primary">{t.openMaps} <Icon name="arrow" /></a>
                   <a className="text-link" href={wedding.mapsUrl} target="_blank" rel="noopener noreferrer">{t.directions}</a>
                 </div>
                 <div className="venue-map">
@@ -328,6 +328,8 @@ export default function WeddingInvitation() {
 
           {wedding.sections.gallery && <WeddingGallery language={language} />}
         </main>
+
+        {revealed && soundButton(true)}
 
         <footer className="site-footer">
           <div className="page-width footer-inner" data-reveal>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { copy } from "@/locales";
 import { wedding } from "@/config/wedding";
 import localFont from "next/font/local";
@@ -12,8 +12,10 @@ const serif = localFont({ src: [
 ], variable: "--heading" });
 const sinhala = localFont({ src: "../public/fonts/noto-serif-sinhala-sinhala-wght-normal.woff2", variable: "--sinhala", weight: "100 900", preload: false });
 
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#FCF8F2" };
+
 export const metadata: Metadata = {
-  title: wedding.couple.names + " | Two Worlds, One Love",
+  title: wedding.couple.names + " | Eternal Romance",
   description: `Celebrate the wedding of ${wedding.couple.bride} and ${wedding.couple.groom} on ${copy.en.overlayDate} at ${wedding.venue}, Battaramulla.`,
 };
 
