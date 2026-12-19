@@ -16,8 +16,8 @@ export async function generateMetadata({
   const guest = decodeGuestSlug(name);
   const title = guest ? `${guest} · ${wedding.couple.names}` : `${wedding.couple.names} | Eternal Romance`;
   const description = guest
-    ? `Dear ${guest}, together with our families, ${wedding.couple.names} warmly invite you to celebrate our wedding on ${copy.en.overlayDate} at ${wedding.venue}, ${wedding.town}.`
-    : `Celebrate the wedding of ${wedding.couple.bride} and ${wedding.couple.groom} on ${copy.en.overlayDate} at ${wedding.venue}, ${wedding.town}.`;
+    ? `Dear ${guest}, together with our families, ${wedding.couple.names} warmly invite you to celebrate our wedding on ${copy.en.overlayDate} at ${wedding.venueHall}, ${wedding.venueLocation}.`
+    : `Celebrate the wedding of ${wedding.couple.bride} and ${wedding.couple.groom} on ${copy.en.overlayDate} at ${wedding.venueHall}, ${wedding.venueLocation}.`;
 
   return {
     title,

@@ -6,10 +6,16 @@ import { copy } from "@/locales";
 import { wedding, type Language } from "@/config/wedding";
 import { Icon, SectionHeading } from "@/components/ui/stationery";
 
+const guestCounts = Array.from({ length: wedding.rsvp.maxGuestCount }, (_, index) => index + 1);
+
 export default function WeddingRsvp({ language, guestName = "" }: { language: Language; guestName?: string }) {
   const t = copy[language];
   const [editedName, setEditedName] = useState<string>();
   const nameIsPersonalized = Boolean(guestName);
+  const [participation, setParticipation] = useState("");
+  const [attendingCount, setAttendingCount] = useState(1);
+  const declined = participation === "Not Participate";
+  const guestCount = declined ? 0 : attendingCount;
   const formRef = useRef<HTMLFormElement>(null);
   const submitting = useRef(false);
   const [state, setState] = useState<"idle" | "sending" | "success" | "rsvpError" | "networkError">("idle");
@@ -28,6 +34,7 @@ export default function WeddingRsvp({ language, guestName = "" }: { language: La
         body: JSON.stringify({
           ...guest,
           ...(nameIsPersonalized ? { "Guest Name": guestName } : {}),
+          "Guest Count": guestCount,
           Language: language,
         }),
       });
@@ -56,6 +63,7 @@ export default function WeddingRsvp({ language, guestName = "" }: { language: La
       `Wedding RSVP - ${wedding.couple.names} (${copy.en.overlayDate})`,
       "Guest Name: " + (name || "(Not entered yet)"),
       "Status: " + (status || "(Not selected yet)"),
+      "Guest Count: " + guestCount,
     ];
     if (greetings) message.push("Greetings: " + greetings);
 
@@ -86,13 +94,28 @@ export default function WeddingRsvp({ language, guestName = "" }: { language: La
                 maxLength={150} pattern=".*\S.*" required={!nameIsPersonalized} placeholder={t.guestPlaceholder} />
               {nameIsPersonalized && <p id="rsvp-invited-name" className="invite-field-hint">{t.invitedNameHint}</p>}
             </div>
-            <div>
-              <label htmlFor="participation">{t.participation}</label>
-              <select id="participation" name="Participation Status" required defaultValue="">
-                <option value="" disabled>{t.choose}</option>
-                <option value="Participate">{t.accept}</option>
-                <option value="Not Participate">{t.decline}</option>
-              </select>
+            <div className="rsvp-attendance">
+              <div className="rsvp-attendance-fields">
+                <div>
+                  <label htmlFor="participation">{t.participation}</label>
+                  <select id="participation" name="Participation Status" required value={participation}
+                    onChange={(event) => setParticipation(event.currentTarget.value)}>
+                    <option value="" disabled>{t.choose}</option>
+                    <option value="Participate">{t.accept}</option>
+                    <option value="Not Participate">{t.decline}</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="guest-count">{t.guestCount}</label>
+                  <select id="guest-count" name="Guest Count" value={guestCount} disabled={declined}
+                    aria-describedby="rsvp-guest-count-hint"
+                    onChange={(event) => setAttendingCount(Number(event.currentTarget.value))}>
+                    {declined && <option value={0}>0</option>}
+                    {guestCounts.map((count) => <option key={count} value={count}>{count}</option>)}
+                  </select>
+                </div>
+              </div>
+              <p id="rsvp-guest-count-hint" className="rsvp-count-hint">{t.guestCountHint}</p>
             </div>
             <div>
               <label htmlFor="greetings">{t.greetings}</label>

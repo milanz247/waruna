@@ -20,7 +20,7 @@ export function GET() {
     "DTEND:" + calendarDate(wedding.end),
     "SUMMARY:" + escapeText("Wedding of " + wedding.couple.names),
     "DESCRIPTION:" + escapeText("Join us to celebrate the wedding of " + wedding.couple.names + "!"),
-    "LOCATION:" + escapeText(wedding.venue + ", " + wedding.town),
+    "LOCATION:" + escapeText(wedding.venueHall + ", " + wedding.venueLocation),
     "END:VEVENT",
     "END:VCALENDAR",
     "",

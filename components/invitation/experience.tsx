@@ -72,7 +72,7 @@ function WeddingDetails({ text, language }: { text: Text; language: Language }) 
               <dl className="event-facts">
                 <div><dt>{text.dateLabel}</dt><dd><time dateTime={wedding.date}>{text.date}</time></dd></div>
                 <div><dt>{text.timeLabel}</dt><dd>{event.time}</dd></div>
-                <div><dt>{text.venueLabel}</dt><dd>{event.venue}</dd></div>
+                <div><dt>{text.venueLabel}</dt><dd>{event.venue}<br />{wedding.venueLocation}</dd></div>
               </dl>
               <a href="#venue" className="text-link">{text.directions} <Icon name="arrow" /></a>
             </article>
@@ -322,7 +322,8 @@ export default function WeddingInvitation({ photos, initialGuest = "" }: { photo
               <div className="venue-grid">
                 <div className="venue-copy">
                   <span className="ornament-icon"><Icon name="pin" /></span>
-                  <h3>{wedding.venue}</h3>
+                  <h3>{wedding.venueHall}</h3>
+                  <p>{wedding.venueLocation}</p>
                   <p>{wedding.address}</p>
                   <p>{t.venueDescription}</p>
                   <a href={wedding.originalMap} target="_blank" rel="noopener noreferrer" className="button button-primary">{t.openMaps} <Icon name="arrow" /></a>

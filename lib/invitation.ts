@@ -80,7 +80,7 @@ export function buildInvitationShareMessage(guestName: string, invitationUrl: st
     "",
     formattedWeddingDate,
     "",
-    `${wedding.venue}, Sri Lanka`,
+    `${wedding.venueHall}, ${wedding.venueLocation}`,
     "",
     "Your personalized invitation:",
     invitationUrl,

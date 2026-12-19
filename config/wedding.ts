@@ -6,6 +6,9 @@ const shortNames = ["Upeksha", "Sam"] as const;
 const start = "2027-01-30T17:00:00+05:30";
 const address = "316 Ethul Kotte Road, Battaramulla";
 const venue = "Waters Edge";
+const venueHall = "Fiftykay Orchids";
+const venueLocation = `${venue}, Battaramulla, Sri Lanka`;
+const poruwaTime = { en: "5:38 PM", si: "ප.ව. 5:38" };
 
 export const DEFAULT_PRODUCTION_URL = "https://upeksha-sam-wedding-30.vercel.app";
 
@@ -35,13 +38,13 @@ export const wedding = {
   } satisfies Record<Language, { image: StoryImageKey; year: string; title: string; desc: string }[]>,
   schedule: {
     en: [
-      { time: "5:38 PM", title: "Poruwa Ceremony", desc: "Traditional Sri Lankan ceremony & blessing of vows" },
+      { time: poruwaTime.en, title: "Poruwa Ceremony", desc: "Traditional Sri Lankan ceremony & blessing of vows" },
       { time: "7:00 PM", title: "Reception", desc: "Welcome drinks, grand entrance & celebratory dining" },
       { time: "8:00 PM", title: "Dinner", desc: "Gourmet buffet dinner & celebratory toasts" },
       { time: "11:00 PM", title: "Away", desc: "Farewell send-off as the couple departs" },
     ],
     si: [
-      { time: "ප.ව. 5:38", title: "පෝරුව චාරිත්‍රය", desc: "දේශීය චාරිත්‍රානුකූල පෝරුව මංගල්‍යය සහ ආශීර්වාදය" },
+      { time: poruwaTime.si, title: "පෝරුව චාරිත්‍රය", desc: "දේශීය චාරිත්‍රානුකූල පෝරුව මංගල්‍යය සහ ආශීර්වාදය" },
       { time: "ප.ව. 7:00", title: "මංගල සාදය", desc: "පිළිගැනීමේ බීම, රජකීය පැමිණීම සහ මංගල සාදය" },
       { time: "ප.ව. 8:00", title: "රාත්‍රී භෝජනය", desc: "ප්‍රණීත රාත්‍රී භෝජන සංග්‍රහය" },
       { time: "ප.ව. 11:00", title: "නික්මයාම", desc: "අලුත් යුවළ උත්සව භූමියෙන් නික්මයාම" },
@@ -49,19 +52,23 @@ export const wedding = {
   },
   events: {
     ceremony: {
-      venue: venue,
-      en: { title: "Poruwa Ceremony", subtitle: "The Marriage Blessing", time: "5:00 PM - 6:00 PM" },
-      si: { title: "පෝරුව චාරිත්‍රය", subtitle: "මංගල ආශීර්වාදය", time: "ප.ව. 5:00 - ප.ව. 6:00" },
+      venue: venueHall,
+      en: { title: "Poruwa Ceremony", subtitle: "The Marriage Blessing", time: poruwaTime.en },
+      si: { title: "පෝරුව චාරිත්‍රය", subtitle: "මංගල ආශීර්වාදය", time: poruwaTime.si },
     },
     reception: {
-      venue: "Waters Edge - Orchid's Garden Hall",
+      venue: venueHall,
       en: { title: "Grand Evening Reception", subtitle: "Dinner, Drinks & Dancing", time: "7:00 PM - 12:00 AM" },
       si: { title: "සන්ධ්‍යා සාදය", subtitle: "රාත්‍රී භෝජන සංග්‍රහය සහ සංගීතය", time: "ප.ව. 7:00 - මධ්‍යම රාත්‍රී 12:00" },
     },
   },
   invitation: { prefillRsvp: true, guestInformation: false, guestbook: false },
   effects: { fallingPetals: true, ambientDecorations: true },
-  rsvp: { endpoint: "/api/rsvp", web3formsEndpoint: "https://api.web3forms.com/submit" },
+  rsvp: {
+    endpoint: "/api/rsvp",
+    web3formsEndpoint: "https://api.web3forms.com/submit",
+    maxGuestCount: 10,
+  },
   audio: {
     enabled: true,
     music: "/audio/a-thousand-years.mp3",
@@ -70,6 +77,8 @@ export const wedding = {
   start,
   address,
   venue,
+  venueHall,
+  venueLocation,
   originalMap: "https://maps.app.google.com/KStp2juMtB5moxZC7",
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(venue + ", " + address),
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8883287383187!2d79.90226347570417!3d6.903965918335805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259f3cb244e45%3A0x6a111b110a11e1f8!2sWaters%20Edge!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk",

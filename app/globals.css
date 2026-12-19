@@ -957,3 +957,17 @@ body:has(.lightbox[open]) { overflow: hidden; }
   62% { transform: scale(1.13); }
   100% { transform: scale(1); }
 }
+
+.rsvp-attendance-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(.55rem, 2.5vw, 1rem);
+}
+.rsvp-attendance-fields select { height: 2.9rem; }
+.rsvp-attendance-fields select:disabled { color: var(--cocoa-soft); opacity: .75; }
+.rsvp-count-hint { margin-top: .4rem; color: var(--cocoa-soft); font-size: .83rem; }
+
+@media (max-width: 380px) {
+  .rsvp-attendance-fields select { padding-inline: .45rem; font-size: .95rem; }
+}

@@ -23,7 +23,7 @@ const metadataBase = new URL(
   configuredSiteUrl || (productionHost ? `https://${productionHost}` : process.env.NODE_ENV === "production" ? wedding.siteUrl : "http://localhost:3000"),
 );
 const title = `${wedding.couple.names} | Eternal Romance`;
-const description = `Celebrate the wedding of ${wedding.couple.bride} and ${wedding.couple.groom} on ${copy.en.overlayDate} at ${wedding.venue}, ${wedding.town}.`;
+const description = `Celebrate the wedding of ${wedding.couple.bride} and ${wedding.couple.groom} on ${copy.en.overlayDate} at ${wedding.venueHall}, ${wedding.venueLocation}.`;
 
 export const metadata: Metadata = {
   metadataBase,
