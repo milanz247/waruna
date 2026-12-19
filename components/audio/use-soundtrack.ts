@@ -24,7 +24,8 @@ export function useSoundtrack() {
   function startMusic() {
     const track = music.current;
     if (!track || muted.current) return;
-    if (track.paused) track.volume = 0.025;
+    cancelAnimationFrame(frame.current);
+    if (track.paused) track.volume = 0.12;
     void track.play().then(() => {
       if (!muted.current) fade(track, 0.42, 1700);
     }).catch(() => setPlaying(false));
@@ -40,10 +41,10 @@ export function useSoundtrack() {
     } else startMusic();
   }
 
-  function beginOpening() {
+  function beginOpening(playPaper: boolean) {
     if (muted.current) return;
     startMusic();
-    void paper.current?.play().catch(() => {});
+    if (playPaper) void paper.current?.play().catch(() => {});
   }
   return { music, paper, playing, setPlaying, toggleSound, beginOpening };
 }

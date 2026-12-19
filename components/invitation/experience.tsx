@@ -141,11 +141,14 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
     return () => window.clearTimeout(timer);
   }, [opening]);
 
-  function openInvitation() {
-    if (opening !== "closed") return;
-    beginOpening();
-    setHasOpened(true);
-    setOpening(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "revealed" : "opening");
+  function revealInvitation(skipAnimation: boolean) {
+    if (opening === "closed") {
+      // Start audio within the gesture so mobile browsers allow playback.
+      beginOpening(!skipAnimation);
+      setHasOpened(true);
+    }
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setOpening(skipAnimation || reduceMotion ? "revealed" : "opening");
   }
 
   const soundLabel = playing ? t.pauseMusic : t.playMusic;
@@ -162,7 +165,7 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
 
   return (
     <>
-      {wedding.audio.music && <audio ref={music} src={wedding.audio.music} loop preload="none" onPlaying={() => setPlaying(true)} onWaiting={() => setPlaying(false)} onPause={() => setPlaying(false)} onError={() => setPlaying(false)} />}
+      {wedding.audio.music && <audio ref={music} src={wedding.audio.music} loop preload="metadata" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setPlaying(false)} />}
       {wedding.audio.paper && <audio ref={paper} src={wedding.audio.paper} preload="none" />}
       {!revealed && (
         <section
@@ -173,7 +176,7 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
           aria-modal="true"
           aria-labelledby="envelope-title"
           onKeyDown={(event) => {
-            if (event.key === "Escape") setOpening("revealed");
+            if (event.key === "Escape") revealInvitation(true);
             if (event.key !== "Tab") return;
             const controls = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
             const first = controls[0];
@@ -196,7 +199,7 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
                 <div className="opening-date"><span /><time dateTime={wedding.date}>{t.overlayDate}</time><span /></div>
               </div>
               <div className="envelope-action">
-                <button type="button" className="button button-primary envelope-button" onClick={openInvitation} aria-disabled={opening === "opening"}>
+                <button type="button" className="button button-primary envelope-button" onClick={() => revealInvitation(false)} disabled={opening === "opening"}>
                   {t.openInvitation} <Icon name="arrow" />
                 </button>
                 <span className="envelope" aria-hidden="true">
@@ -207,7 +210,7 @@ export default function WeddingInvitation({ children }: { children: React.ReactN
                   <span className="wax-seal"><Monogram /></span>
                 </span>
               </div>
-              <button type="button" className="skip-opening" onClick={() => setOpening("revealed")}>{t.skipOpening}</button>
+              <button type="button" className="skip-opening" onClick={() => revealInvitation(true)}>{t.skipOpening}</button>
             </div>
           </div>
         </section>
