@@ -1,12 +1,17 @@
 {
-  "name": "my-app",
+  "name": "upekshaandsam",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "gallery:generate": "node scripts/generate-gallery.mjs",
+    "predev": "npm run gallery:generate",
+    "prebuild": "npm run gallery:generate",
+    "pretypecheck": "npm run gallery:generate",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
@@ -20,9 +25,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
+    "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }

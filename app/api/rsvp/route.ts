@@ -10,7 +10,7 @@ export async function POST(request: Request) {
   if (!key || !backup) return Response.json({ success: false }, { status: 503 });
 
   try {
-    const result = await fetch("https://api.web3forms.com/submit", {
+    const result = await fetch(wedding.rsvp.web3formsEndpoint, {
       method: "POST",
       signal: AbortSignal.timeout(12000),
       headers: { "Content-Type": "application/json", Accept: "application/json" },

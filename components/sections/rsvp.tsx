@@ -21,7 +21,7 @@ export default function WeddingRsvp({ language, guestName = "" }: { language: La
 
     const guest = Object.fromEntries(new FormData(event.currentTarget));
     try {
-      const response = await fetch("/api/rsvp", {
+      const response = await fetch(wedding.rsvp.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({

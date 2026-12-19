@@ -2,16 +2,17 @@
 
 import FallingParticles from "@/components/animations/falling-particles";
 import { Illustration } from "@/components/animations/illustration";
-import { useSoundtrack } from "@/components/audio/use-soundtrack";
+import { useSoundtrack } from "@/hooks/use-soundtrack";
 import { Languages, Utensils, Martini, ArrowUpRight, Flower2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { copy } from "@/locales";
+import { images, type PhotoManifest } from "@/config/images";
 import { wedding, type Language } from "@/config/wedding";
 import WeddingHero from "@/components/sections/hero";
-import { useGuestInvitation } from "@/components/invitation/use-guest-invitation";
+import { useGuestInvitation } from "@/hooks/use-guest-invitation";
 import WeddingGuestbook from "@/components/sections/guestbook";
-import WeddingGallery from "@/components/sections/gallery";
+import WeddingGallery from "@/components/gallery/gallery";
 import WeddingRsvp from "@/components/sections/rsvp";
 import { Flourish, Icon, Monogram, SectionHeading } from "@/components/ui/stationery";
 
@@ -51,10 +52,10 @@ function Countdown({ text }: { text: Text }) {
   );
 }
 
-function WeddingDetails({ text }: { text: Text }) {
+function WeddingDetails({ text, language }: { text: Text; language: Language }) {
   const events = [
-    { title: text.ceremonyTitle, subtitle: text.ceremonySubtitle, time: text.ceremonyTime, venue: wedding.venue, icon: "lotus" },
-    { title: text.receptionTitle, subtitle: text.receptionSubtitle, time: text.receptionTime, venue: wedding.receptionVenue, icon: "rings" },
+    { ...wedding.events.ceremony[language], venue: wedding.events.ceremony.venue, icon: "lotus" },
+    { ...wedding.events.reception[language], venue: wedding.events.reception.venue, icon: "rings" },
   ] as const;
 
   return (
@@ -81,13 +82,13 @@ function WeddingDetails({ text }: { text: Text }) {
   );
 }
 
-function WeddingSchedule({ text }: { text: Text }) {
+function WeddingSchedule({ text, language }: { text: Text; language: Language }) {
   return (
     <section id="schedule" className="section schedule-section" data-reveal>
       <div className="page-width schedule-grid">
         <SectionHeading title={text.scheduleTitle} subtitle={text.scheduleSubtitle} />
         <ol className="schedule-list">
-          {text.schedule.map((event, index) => (
+          {wedding.schedule[language].map((event, index) => (
             <li key={event.time}>
               <span className="timeline-icon" aria-hidden="true">{[Flower2, Martini, Utensils, ArrowUpRight].map((Symbol, position) =>
                 index === position && <Symbol key={position} strokeWidth={1.4} />)}</span>
@@ -101,7 +102,7 @@ function WeddingSchedule({ text }: { text: Text }) {
   );
 }
 
-export default function WeddingInvitation() {
+export default function WeddingInvitation({ photos, initialGuest = "" }: { photos: PhotoManifest; initialGuest?: string }) {
   const [language, setLanguage] = useState<Language>("en");
   const [opening, setOpening] = useState<Opening>("closed");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -111,9 +112,11 @@ export default function WeddingInvitation() {
   const menuButton = useRef<HTMLButtonElement>(null);
 
   const t = copy[language];
-  const { guest, rsvpName, phase } = useGuestInvitation();
+  const { guest, rsvpName, phase } = useGuestInvitation(initialGuest);
   const revealed = opening === "revealed";
-  const visibleSections = navSections.filter((entry) => !(entry in wedding.sections) || wedding.sections[entry as keyof typeof wedding.sections]);
+  const showGallery = wedding.sections.gallery && photos.gallery.length > 0;
+  const visibleSections = navSections.filter((entry) => entry === "gallery" ? showGallery :
+    !(entry in wedding.sections) || wedding.sections[entry as keyof typeof wedding.sections]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -160,7 +163,7 @@ export default function WeddingInvitation() {
   }
 
   const soundLabel = playing ? t.pauseMusic : t.playMusic;
-  const soundButton = (floating = false) => wedding.audio.music && (
+  const soundButton = (floating = false) => wedding.audio.enabled && wedding.audio.music && (
     <button type="button" className={floating ? "icon-button music-floating" : "icon-button"} onClick={toggleSound} aria-label={soundLabel} title={soundLabel}>
       <Icon name={playing ? "volume" : "mute"} />
     </button>
@@ -173,7 +176,7 @@ export default function WeddingInvitation() {
 
   return (
     <>
-      {wedding.audio.music && <audio ref={music} src={wedding.audio.music} loop preload="metadata" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setPlaying(false)} />}
+      {wedding.audio.enabled && wedding.audio.music && <audio ref={music} src={wedding.audio.music} loop preload="metadata" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setPlaying(false)} />}
       {wedding.audio.paper && <audio ref={paper} src={wedding.audio.paper} preload="none" />}
       {!revealed && (
         <section
@@ -193,8 +196,8 @@ export default function WeddingInvitation() {
             if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
           }}
         >
-          <Image className="opening-floral sprig-left" src="/artwork/eternal-roses.webp" alt="" width={850} height={638} sizes="(max-width: 520px) 60vw, 44vw" loading="eager" />
-          <Image className="opening-floral sprig-right" src="/artwork/eternal-roses.webp" alt="" width={850} height={638} sizes="(max-width: 520px) 60vw, 44vw" loading="eager" />
+          <Image className="opening-floral sprig-left" src={images.artwork.roses} alt="" width={850} height={638} sizes="(max-width: 520px) 60vw, 44vw" loading="eager" />
+          <Image className="opening-floral sprig-right" src={images.artwork.roses} alt="" width={850} height={638} sizes="(max-width: 520px) 60vw, 44vw" loading="eager" />
           {opening === "opening" && <Illustration />}
           <div className="hero-petals" aria-hidden="true"><span /><span /><span /></div>
           <div className="opening-border" aria-hidden="true" />
@@ -205,7 +208,7 @@ export default function WeddingInvitation() {
                 <p className="eyebrow">{t.invitation}</p>
                 <h1 id="envelope-title" lang="en" translate="no">{wedding.couple.names}</h1>
                 <div className="opening-date"><span /><time dateTime={wedding.date}>{t.overlayDate}</time><span /></div>
-                {guest && <p className="guest-dedication"><span>{t.guestGreeting}</span><bdi>{guest}</bdi></p>}
+                {guest && <p className="guest-dedication"><span>{t.guestGreeting}</span> <bdi>{guest},</bdi></p>}
               </div>
               <div className="envelope-action">
                 <button type="button" className="button button-primary envelope-button" onClick={() => revealInvitation(false)} disabled={opening === "opening"}>
@@ -213,7 +216,11 @@ export default function WeddingInvitation() {
                 </button>
                 <span className="envelope" aria-hidden="true">
                   <span className="envelope-back" />
-                  <span className="envelope-letter"><Monogram /><span lang="en">{wedding.couple.names}</span></span>
+                  <span className="envelope-letter">
+                    <Monogram />
+                    <span lang="en">{wedding.couple.names}</span>
+                    {guest && <span className="envelope-letter-guest"><bdi>{t.guestGreeting} {guest},</bdi></span>}
+                  </span>
                   <span className="envelope-pocket" />
                   <span className="envelope-flap" />
                   <span className="wax-seal"><Monogram /></span>
@@ -225,9 +232,9 @@ export default function WeddingInvitation() {
         </section>
       )}
 
-      {revealed && <FallingParticles />}
+      {revealed && wedding.effects.fallingPetals && <FallingParticles />}
 
-      <div className="invitation-page" inert={!revealed} aria-hidden={!revealed}>
+      <div className="invitation-page" data-muted-decorations={!wedding.effects.ambientDecorations || undefined} inert={!revealed} aria-hidden={!revealed}>
         <a href="#main-content" className="skip-link">{t.skipContent}</a>
         <header className="site-header">
           <div className="page-width site-header-inner">
@@ -247,7 +254,7 @@ export default function WeddingInvitation() {
         </header>
 
         <main id="main-content" tabIndex={-1}>
-          <WeddingHero text={t} active={revealed} titleRef={heroTitle} guest={guest} phase={phase} />
+          <WeddingHero text={t} active={revealed} titleRef={heroTitle} guest={guest} phase={phase} showAlbum={showGallery} />
 
           {phase === "before" ? wedding.sections.countdown && <Countdown text={t} /> : (
             <section className="wedding-chapter" aria-labelledby="wedding-chapter-title" data-reveal>
@@ -261,11 +268,12 @@ export default function WeddingInvitation() {
 
           <section className="section invitation-note" data-reveal>
             <div className="page-width invitation-note-inner">
-              <div className="note-image"><Image src={wedding.images.lotus} alt="" fill sizes="(min-width: 760px) 460px, 92vw" /></div>
+              <div className="note-image"><Image src={images.couple} alt={t.portraitCaption} {...photos.sizes.couple} sizes="(min-width: 760px) 490px, 92vw" /></div>
               <div className="note-copy">
                 <Flourish />
                 <p className="eyebrow">{t.tagline}</p>
                 <h2>{language === "en" ? "Two Worlds, One Love" : "සාදර ඇරයුමයි!"}</h2>
+                {guest && <p className="note-salutation">{t.guestGreeting} <bdi>{guest}</bdi>,</p>}
                 <p>{t.coupleMessage}</p>
                 <a href="#details" className="text-link">{t.detailsTitle} <Icon name="arrow" /></a>
               </div>
@@ -286,14 +294,15 @@ export default function WeddingInvitation() {
               <div className="page-width">
                 <SectionHeading title={t.storyTitle} subtitle={t.storySubtitle} />
                 <ol className="story-list">
-                  {t.story.map((chapter, index) => (
-                    <li key={chapter.year}>
-                      <div className={index === 0 ? "story-art story-art-botanical" : "story-art"}>
-                        <Image
-                          src={index === 0 ? "/artwork/eternal-roses.webp" : index === 1 ? wedding.images.portrait : wedding.images.lotus}
-                          alt={index === 1 ? wedding.couple.names : ""}
-                          fill sizes="(min-width: 760px) 470px, 90vw"
-                        />
+                  {wedding.story[language].map((chapter) => (
+                    <li key={chapter.image}>
+                      <div>
+                        <div className="story-art">
+                          <Image src={images.story[chapter.image]}
+                            alt={photos.storyPlaceholders.includes(chapter.image) ? "" : chapter.title}
+                            {...photos.sizes[chapter.image]} sizes="(min-width: 760px) 470px, 90vw" />
+                        </div>
+                        {photos.storyPlaceholders.includes(chapter.image) && <p className="story-image-note">{t.storyPlaceholder}</p>}
                       </div>
                       <div className="story-copy">
                         <Flourish />
@@ -308,15 +317,15 @@ export default function WeddingInvitation() {
             </section>
           )}
 
-          <WeddingDetails text={t} />
+          <WeddingDetails text={t} language={language} />
           <WeddingRsvp language={language} guestName={rsvpName} />
-          {wedding.sections.schedule && <WeddingSchedule text={t} />}
+          {wedding.sections.schedule && <WeddingSchedule text={t} language={language} />}
 
           <section id="venue" className="section venue-section" data-reveal>
             <div className="page-width">
               <SectionHeading title={t.venueTitle} subtitle={t.venueSubtitle} />
               <figure className="venue-portrait">
-                <Image src={wedding.images.venueWatercolor} alt="" width={1280} height={720}
+                <Image src={images.venue} alt="" {...photos.sizes.venue}
                   sizes="(min-width: 1050px) 944px, 90vw" />
                 <figcaption>{t.guestInfo.venueArt}</figcaption>
               </figure>
@@ -353,7 +362,7 @@ export default function WeddingInvitation() {
             </div>
           </section>
 
-          {wedding.sections.gallery && <WeddingGallery language={language} />}
+          {showGallery && <WeddingGallery language={language} images={photos.gallery} />}
           {wedding.invitation.guestbook && <WeddingGuestbook language={language} />}
         </main>
 
