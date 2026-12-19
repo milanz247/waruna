@@ -37,7 +37,14 @@ export function Monogram() {
 }
 
 export function Flourish() {
-  return <span className="flourish" aria-hidden="true"><Icon name="lotus" /></span>;
+  return (
+    <span className="flourish" aria-hidden="true">
+      <svg viewBox="0 0 64 25" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinecap="round" strokeLinejoin="round">
+        <g transform="translate(20 0)">{strokes.lotus}</g>
+        <path d="M2 17c7-5 13-4 21 1m-13-4c2-3 5-5 9-5-1 3-3 5-6 5m0 1c-4 1-6 3-7 5 4 0 8-1 10-4m46 1c-7-5-13-4-21 1m13-4c-2-3-5-5-9-5 1 3 3 5 6 5m0 1c4 1 6 3 7 5-4 0-8-1-10-4" />
+      </svg>
+    </span>
+  );
 }
 
 export function SectionHeading({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {

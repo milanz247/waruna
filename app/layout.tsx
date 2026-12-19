@@ -15,6 +15,7 @@ const sinhala = localFont({ src: "../public/fonts/noto-serif-sinhala-sinhala-wgh
 export const viewport: Viewport = { viewportFit: "cover", themeColor: "#FCF8F2" };
 
 export const metadata: Metadata = {
+  referrer: "no-referrer",
   title: wedding.couple.names + " | Eternal Romance",
   description: `Celebrate the wedding of ${wedding.couple.bride} and ${wedding.couple.groom} on ${copy.en.overlayDate} at ${wedding.venue}, Battaramulla.`,
 };

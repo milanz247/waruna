@@ -54,7 +54,7 @@ export default function WeddingGallery({ language }: { language: Language }) {
                   sizes={entry.featured ? "(min-width: 1060px) 540px, (min-width: 520px) 50vw, 92vw" : "(min-width: 1060px) 380px, (min-width: 520px) 43vw, 48vw"} />
                 <span className="image-expand"><Icon name="expand" /></span>
               </button>
-              <figcaption>{entry.caption[language]}</figcaption>
+              <figcaption>{entry.caption[language]}{entry.note?.[language] && <span className="gallery-note">{entry.note[language]}</span>}</figcaption>
             </figure>
           ))}
         </div>
@@ -90,7 +90,7 @@ export default function WeddingGallery({ language }: { language: Language }) {
               <Image alt={image.caption[language]} src={image.src} width={image.width} height={image.height}
                 sizes="(min-width: 1000px) 900px, 94vw" loading="eager" draggable={false} />
             </div>
-            <figcaption>{image.caption[language]}</figcaption>
+            <figcaption>{image.caption[language]}{image.note?.[language] && <span className="gallery-note">{image.note[language]}</span>}</figcaption>
           </figure>
         )}
         {hasMultiple && (

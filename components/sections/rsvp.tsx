@@ -6,8 +6,9 @@ import { copy } from "@/locales";
 import { wedding, type Language } from "@/config/wedding";
 import { Icon, SectionHeading } from "@/components/ui/stationery";
 
-export default function WeddingRsvp({ language }: { language: Language }) {
+export default function WeddingRsvp({ language, guestName = "" }: { language: Language; guestName?: string }) {
   const t = copy[language];
+  const [editedName, setEditedName] = useState<string>();
   const formRef = useRef<HTMLFormElement>(null);
   const submitting = useRef(false);
   const [state, setState] = useState<"idle" | "sending" | "success" | "rsvpError" | "networkError">("idle");
@@ -74,7 +75,7 @@ export default function WeddingRsvp({ language }: { language: Language }) {
           <form ref={formRef} onSubmit={handleSubmit} className="rsvp-form">
             <div>
               <label htmlFor="guestName">{t.guestName}</label>
-              <input id="guestName" name="Guest Name" autoComplete="name" maxLength={150} pattern=".*\S.*" required placeholder={t.guestPlaceholder} />
+              <input id="guestName" name="Guest Name" value={editedName ?? guestName} onChange={(event) => setEditedName(event.currentTarget.value)} autoComplete="name" maxLength={150} pattern=".*\S.*" required placeholder={t.guestPlaceholder} />
             </div>
             <div>
               <label htmlFor="participation">{t.participation}</label>

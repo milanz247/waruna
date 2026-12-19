@@ -9,6 +9,7 @@ const images = {
   portrait: "/images/Sam%20%26%20Upeksha.webp",
   illustration: "/images/Gemini_Generated_Image_u5pgxou5pgxou5pg.webp",
   lotus: "/artwork/lotus.webp",
+  venueWatercolor: "/artwork/waters-edge-watercolor.webp",
 };
 
 export type GalleryImage = {
@@ -16,6 +17,7 @@ export type GalleryImage = {
   width: number;
   height: number;
   caption: Record<Language, string>;
+  note?: Partial<Record<Language, string>>;
   featured?: boolean;
 };
 
@@ -36,6 +38,7 @@ export const wedding = {
   sections: { countdown: true, couple: true, story: true, schedule: true, gallery: true, contacts: true },
   images,
   gallery,
+  invitation: { prefillRsvp: true, guestInformation: true, guestbook: true },
   audio: {
     music: "/audio/a-thousand-years.mp3",
     paper: "/audio/envelope-paper.wav",

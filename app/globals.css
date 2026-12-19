@@ -74,7 +74,7 @@ h3 { font-size: clamp(1.375rem, 2.5vw, 1.625rem); line-height: 1.1; letter-spaci
 
 .flourish { display: inline-flex; align-items: center; gap: .55rem; color: var(--gold-ink); }
 .flourish::before, .flourish::after { content: ""; width: 2rem; height: 1px; background: var(--gold); }
-.flourish svg { width: 1.65rem; height: 1.65rem; }
+.flourish svg { width: 3.4rem; height: 1.45rem; }
 .section-heading > .flourish { margin-top: 1rem; }
 .monogram { position: relative; display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; font: 400 1.8rem/1 var(--script); letter-spacing: 0; }
 .monogram span { position: absolute; inset: 50% auto auto 50%; }
@@ -141,8 +141,8 @@ h3 { font-size: clamp(1.375rem, 2.5vw, 1.625rem); line-height: 1.1; letter-spaci
 .site-navigation.menu-open { display: flex; flex-direction: column; align-items: stretch; position: absolute; inset: 100% 0 auto; padding: .8rem var(--edge) 1rem; background: var(--ivory); border-bottom: 1px solid var(--line); }
 .site-navigation a[href="#rsvp"] { color: var(--burgundy); font-weight: 650; }
 .header-controls { display: flex; gap: .45rem; align-items: center; grid-column: -2 / -1; grid-row: 1; }
-.skip-link { position: fixed; z-index: 12; top: .5rem; left: .5rem; padding: .65rem 1rem; color: var(--ivory); background: var(--burgundy); transform: translateY(-160%); }
-.skip-link:focus { transform: none; }
+.skip-link { position: fixed; z-index: 12; top: .5rem; left: .5rem; padding: .65rem 1rem; color: var(--ivory); background: var(--burgundy); clip-path: inset(50%); }
+.skip-link:focus { clip-path: none; }
 
 /* The artwork has its own crop so the typography can sit below the faces. */
 .hero {
@@ -299,8 +299,7 @@ h3 { font-size: clamp(1.375rem, 2.5vw, 1.625rem); line-height: 1.1; letter-spaci
 .schedule-list h3 { color: var(--cocoa); }
 .schedule-list p { font-size: .94rem; margin-top: .2rem; }
 .venue-grid { display: grid; gap: 1.75rem clamp(2rem, 6vw, 5.35rem); align-items: center; }
-.venue-copy .eyebrow { margin-top: .9rem; }
-.venue-copy h2 { margin-bottom: 1.35rem; }
+.venue-copy .ornament-icon { margin-bottom: .85rem; }
 .venue-copy h3 { margin-bottom: .2rem; }
 .venue-copy p:not(.eyebrow) { color: var(--cocoa-soft); }
 .venue-copy p + p:not(.eyebrow) { margin-top: .6rem; max-width: 24rem; }
@@ -517,7 +516,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
   to { transform: translateY(1.5%) scale(1.045); }
 }
 
-@keyframes fade-up { from { transform: translateY(11px); opacity: .4; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fade-up { from { transform: translateY(8px); opacity: .74; } to { transform: translateY(0); opacity: 1; } }
 @keyframes petal-float { from { transform: translate(0, 0) rotate(-25deg); } to { transform: translate(16px, -26px) rotate(33deg); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -642,3 +641,35 @@ body:has(.lightbox[open]) { overflow: hidden; }
   outline-offset: -.48rem;
   padding-inline: clamp(1.4rem, 6vw, 4.15rem);
 }
+
+.guest-dedication {
+  display: grid;
+  gap: .12rem;
+  max-width: 30rem;
+  margin: .7rem auto 0;
+  color: var(--burgundy);
+}
+.guest-dedication span { font-size: .75rem; letter-spacing: .13em; text-transform: uppercase; }
+.guest-dedication bdi { font: 600 clamp(1.2rem, 4vw, 1.7rem)/1.28 var(--heading); overflow-wrap: anywhere; }
+:lang(si) .guest-dedication bdi { font: 500 1.05rem/1.5 var(--sinhala); }
+.hero .guest-dedication { color: var(--ivory); margin-top: 0; }
+.hero .guest-dedication span { color: var(--gold-light); }
+.wedding-chapter { background: var(--blush-wash); padding-block: clamp(2.7rem, 6vw, 4.2rem); text-align: center; }
+.wedding-chapter h2 { margin: .6rem 0 .75rem; color: var(--burgundy); }
+.wedding-chapter p { color: var(--cocoa-soft); }
+.guest-travel { margin-top: 1.65rem; border-block: 1px solid var(--line); padding: .2rem 0; }
+.guest-travel summary { cursor: pointer; min-height: 2.75rem; padding: .6rem .35rem; color: var(--burgundy); }
+.guest-travel p { margin: .25rem .35rem .65rem; color: var(--cocoa-soft); }
+.guestbook-section { background: var(--ivory) url("/artwork/handmade-paper.webp") center / 55rem; background-blend-mode: soft-light; border-top: 1px solid var(--line); }
+.guestbook-inner { max-width: 36rem; }
+.guestbook-inner .rsvp-form { gap: .85rem; }
+.guestbook-inner .rsvp-form > p { font-size: .9rem; color: var(--cocoa-soft); }
+.guestbook-wishes { margin: 0 0 2rem; padding: 0; list-style: none; }
+.guestbook-wishes li { padding: 1rem 0; border-top: 1px solid var(--line); }
+.guestbook-wishes blockquote { margin: 0 0 .5rem; font: 500 1.35rem/1.35 var(--heading); overflow-wrap: anywhere; }
+.guestbook-wishes li > p { font-size: .86rem; color: var(--burgundy); overflow-wrap: anywhere; }
+.gallery-note { display: block; }
+
+.venue-portrait { max-width: 59rem; margin: 0 auto clamp(2rem, 5vw, 4rem); }
+.venue-portrait img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.venue-portrait figcaption { margin-top: .5rem; font-size: .83rem; color: var(--cocoa-soft); text-align: center; }

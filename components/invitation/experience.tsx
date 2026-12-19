@@ -9,6 +9,8 @@ import { useEffect, useRef, useState } from "react";
 import { copy } from "@/locales";
 import { wedding, type Language } from "@/config/wedding";
 import WeddingHero from "@/components/sections/hero";
+import { useGuestInvitation } from "@/components/invitation/use-guest-invitation";
+import WeddingGuestbook from "@/components/sections/guestbook";
 import WeddingGallery from "@/components/sections/gallery";
 import WeddingRsvp from "@/components/sections/rsvp";
 import { Flourish, Icon, Monogram, SectionHeading } from "@/components/ui/stationery";
@@ -109,6 +111,7 @@ export default function WeddingInvitation() {
   const menuButton = useRef<HTMLButtonElement>(null);
 
   const t = copy[language];
+  const { guest, rsvpName, phase } = useGuestInvitation();
   const revealed = opening === "revealed";
   const visibleSections = navSections.filter((entry) => !(entry in wedding.sections) || wedding.sections[entry as keyof typeof wedding.sections]);
 
@@ -119,23 +122,27 @@ export default function WeddingInvitation() {
   useEffect(() => {
     if (revealed) {
       heroTitle.current?.focus({ preventScroll: true });
-      if (!("IntersectionObserver" in window)) return;
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        }
-      }, { threshold: 0.08 });
-      document.querySelectorAll("[data-reveal]").forEach((section) => observer.observe(section));
-      return () => observer.disconnect();
+      return;
     }
 
     openingDialog.current?.focus({ preventScroll: true });
     document.documentElement.classList.add("envelope-visible");
     return () => document.documentElement.classList.remove("envelope-visible");
   }, [revealed]);
+
+  useEffect(() => {
+    if (!revealed || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08 });
+    document.querySelectorAll("[data-reveal]:not(.in-view)").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [revealed, phase]);
 
   useEffect(() => {
     if (opening !== "opening") return;
@@ -198,6 +205,7 @@ export default function WeddingInvitation() {
                 <p className="eyebrow">{t.invitation}</p>
                 <h1 id="envelope-title" lang="en" translate="no">{wedding.couple.names}</h1>
                 <div className="opening-date"><span /><time dateTime={wedding.date}>{t.overlayDate}</time><span /></div>
+                {guest && <p className="guest-dedication"><span>{t.guestGreeting}</span><bdi>{guest}</bdi></p>}
               </div>
               <div className="envelope-action">
                 <button type="button" className="button button-primary envelope-button" onClick={() => revealInvitation(false)} disabled={opening === "opening"}>
@@ -239,9 +247,17 @@ export default function WeddingInvitation() {
         </header>
 
         <main id="main-content" tabIndex={-1}>
-          <WeddingHero text={t} active={revealed} titleRef={heroTitle} />
+          <WeddingHero text={t} active={revealed} titleRef={heroTitle} guest={guest} phase={phase} />
 
-          {wedding.sections.countdown && <Countdown text={t} />}
+          {phase === "before" ? wedding.sections.countdown && <Countdown text={t} /> : (
+            <section className="wedding-chapter" aria-labelledby="wedding-chapter-title" data-reveal>
+              <div className="page-width">
+                <Flourish />
+                <h2 id="wedding-chapter-title">{t.phase[phase]}</h2>
+
+              </div>
+            </section>
+          )}
 
           <section className="section invitation-note" data-reveal>
             <div className="page-width invitation-note-inner">
@@ -293,16 +309,20 @@ export default function WeddingInvitation() {
           )}
 
           <WeddingDetails text={t} />
-          <WeddingRsvp language={language} />
+          <WeddingRsvp language={language} guestName={rsvpName} />
           {wedding.sections.schedule && <WeddingSchedule text={t} />}
 
           <section id="venue" className="section venue-section" data-reveal>
             <div className="page-width">
+              <SectionHeading title={t.venueTitle} subtitle={t.venueSubtitle} />
+              <figure className="venue-portrait">
+                <Image src={wedding.images.venueWatercolor} alt="" width={1280} height={720}
+                  sizes="(min-width: 1050px) 944px, 90vw" />
+                <figcaption>{t.guestInfo.venueArt}</figcaption>
+              </figure>
               <div className="venue-grid">
                 <div className="venue-copy">
                   <span className="ornament-icon"><Icon name="pin" /></span>
-                  <p className="eyebrow">{t.venueSubtitle}</p>
-                  <h2>{t.venueTitle}</h2>
                   <h3>{wedding.venue}</h3>
                   <p>{wedding.address}</p>
                   <p>{t.venueDescription}</p>
@@ -313,6 +333,13 @@ export default function WeddingInvitation() {
                   <iframe title={wedding.venue} loading="lazy" allowFullScreen src={wedding.mapEmbed} />
                 </div>
               </div>
+              {wedding.invitation.guestInformation && (
+                <details className="guest-travel">
+                  <summary>{t.guestInfo.title}</summary>
+                  <p>{t.guestInfo.time}</p>
+                  {wedding.sections.contacts && <p>{t.guestInfo.contact}</p>}
+                </details>
+              )}
               {wedding.sections.contacts && (
                 <div className="direct-contacts">
                   <div><h3>{t.contactTitle}</h3><p>{t.contactSubtitle}</p></div>
@@ -327,6 +354,7 @@ export default function WeddingInvitation() {
           </section>
 
           {wedding.sections.gallery && <WeddingGallery language={language} />}
+          {wedding.invitation.guestbook && <WeddingGuestbook language={language} />}
         </main>
 
         {revealed && soundButton(true)}
