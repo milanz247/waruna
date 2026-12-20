@@ -5,9 +5,12 @@ export type Language = "en" | "si";
 const shortNames = ["Upeksha", "Sam"] as const;
 const start = "2027-01-30T17:00:00+05:30";
 const address = "316 Ethul Kotte Road, Battaramulla";
+const town = "Battaramulla";
+const locationText = `${town}, Sri Lanka`;
 const venue = "Waters Edge";
 const venueHall = "Fiftykay Orchids";
-const venueLocation = `${venue}, Battaramulla, Sri Lanka`;
+const venueLocation = `${venue}, ${locationText}`;
+const receptionVenueLocation = `${venueHall}, ${venueLocation}`;
 const poruwaTime = { en: "5:38 PM", si: "ප.ව. 5:38" };
 
 export const DEFAULT_PRODUCTION_URL = "https://upeksha-sam-wedding-30.vercel.app";
@@ -52,12 +55,15 @@ export const wedding = {
   },
   events: {
     ceremony: {
-      venue: venueHall,
+      venue,
+      venue: venueLocation,
       en: { title: "Poruwa Ceremony", subtitle: "The Marriage Blessing", time: poruwaTime.en },
       si: { title: "පෝරුව චාරිත්‍රය", subtitle: "මංගල ආශීර්වාදය", time: poruwaTime.si },
     },
     reception: {
       venue: venueHall,
+      venueGroup: venue,
+      location: receptionVenueLocation,
       en: { title: "Grand Evening Reception", subtitle: "Dinner, Drinks & Dancing", time: "7:00 PM - 12:00 AM" },
       si: { title: "සන්ධ්‍යා සාදය", subtitle: "රාත්‍රී භෝජන සංග්‍රහය සහ සංගීතය", time: "ප.ව. 7:00 - මධ්‍යම රාත්‍රී 12:00" },
     },
@@ -79,6 +85,7 @@ export const wedding = {
   venue,
   venueHall,
   venueLocation,
+  receptionVenueLocation,
   originalMap: "https://maps.app.google.com/KStp2juMtB5moxZC7",
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(venue + ", " + address),
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8883287383187!2d79.90226347570417!3d6.903965918335805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259f3cb244e45%3A0x6a111b110a11e1f8!2sWaters%20Edge!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk",
