@@ -35,8 +35,12 @@ async function saveToSheet(guest: Guest, endpoint: URL) {
   const result = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    // A text zero survives the Apps Script's empty-value fallback.
-    body: JSON.stringify({ ...guest, Language: String(guest["Guest Count"]) }),
+    // Keep the old webhook's count column populated until its Apps Script is updated.
+    body: JSON.stringify({
+      ...guest,
+      "RSVP Language": guest.Language,
+      Language: String(guest["Guest Count"]),
+    }),
     signal: AbortSignal.timeout(10000),
   });
   if (!result.ok) return "HTTP " + result.status;

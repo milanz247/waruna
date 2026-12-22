@@ -10,6 +10,7 @@ import { copy } from "@/locales";
 import { images, type PhotoManifest } from "@/config/images";
 import { wedding, type Language } from "@/config/wedding";
 import WeddingHero from "@/components/sections/hero";
+import type { SignedInvitation } from "@/lib/invitation";
 import { useGuestInvitation } from "@/hooks/use-guest-invitation";
 import FirstEncounter from "@/components/sections/first-encounter";
 import WeddingGuestbook from "@/components/sections/guestbook";
@@ -103,7 +104,13 @@ function WeddingSchedule({ text, language }: { text: Text; language: Language })
   );
 }
 
-export default function WeddingInvitation({ photos, initialGuest = "" }: { photos: PhotoManifest; initialGuest?: string }) {
+type InvitationProps = {
+  photos: PhotoManifest;
+  initialGuest?: string;
+  signedInvitation?: SignedInvitation;
+};
+
+export default function WeddingInvitation({ photos, initialGuest = "", signedInvitation }: InvitationProps) {
   const [language, setLanguage] = useState<Language>("en");
   const [opening, setOpening] = useState<Opening>("closed");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -308,7 +315,9 @@ export default function WeddingInvitation({ photos, initialGuest = "" }: { photo
           )}
 
           <WeddingDetails text={t} language={language} />
-          <WeddingRsvp key={rsvpName} language={language} guestName={rsvpName} />
+          <WeddingRsvp key={signedInvitation?.signature ?? rsvpName} language={language}
+            guestName={signedInvitation ? initialGuest : rsvpName}
+            signedInvitation={signedInvitation} />
           {wedding.sections.schedule && <WeddingSchedule text={t} language={language} />}
 
           <section id="venue" className="section venue-section" data-reveal>
@@ -326,7 +335,7 @@ export default function WeddingInvitation({ photos, initialGuest = "" }: { photo
                   <p>{wedding.venueLocation}</p>
                   <p>{wedding.address}</p>
                   <p>{t.venueDescription}</p>
-                  <a href={wedding.originalMap} target="_blank" rel="noopener noreferrer" className="button button-primary">{t.openMaps} <Icon name="arrow" /></a>
+                  <a href={wedding.mapsPlaceUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">{t.openMaps} <Icon name="arrow" /></a>
                   <a className="text-link" href={wedding.mapsUrl} target="_blank" rel="noopener noreferrer">{t.directions}</a>
                 </div>
                 <div className="venue-map">

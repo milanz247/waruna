@@ -55,7 +55,6 @@ export const wedding = {
   },
   events: {
     ceremony: {
-      venue,
       venue: venueLocation,
       en: { title: "Poruwa Ceremony", subtitle: "The Marriage Blessing", time: poruwaTime.en },
       si: { title: "පෝරුව චාරිත්‍රය", subtitle: "මංගල ආශීර්වාදය", time: poruwaTime.si },
@@ -74,6 +73,7 @@ export const wedding = {
     endpoint: "/api/rsvp",
     web3formsEndpoint: "https://api.web3forms.com/submit",
     maxGuestCount: 10,
+    unsignedGuestLimit: 1,
   },
   audio: {
     enabled: true,
@@ -86,7 +86,7 @@ export const wedding = {
   venueHall,
   venueLocation,
   receptionVenueLocation,
-  originalMap: "https://maps.app.google.com/KStp2juMtB5moxZC7",
+  mapsPlaceUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${venueHall}, ${venue}, ${address}, Sri Lanka`),
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(venue + ", " + address),
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8883287383187!2d79.90226347570417!3d6.903965918335805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259f3cb244e45%3A0x6a111b110a11e1f8!2sWaters%20Edge!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk",
   contacts: [

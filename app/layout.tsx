@@ -30,7 +30,6 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
   title,
   description,
-  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,

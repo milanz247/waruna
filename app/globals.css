@@ -434,7 +434,9 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .rsvp-submit { width: 100%; }
 .rsvp-alternatives { text-align: center; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--cocoa-soft); }
 .rsvp-alternatives p { margin-bottom: .7rem; }
-.rsvp-alternatives > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+.rsvp-alternatives > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.rsvp-alternatives .button { min-height: 44px; padding: .35rem .45rem; gap: .35rem; font-size: .83rem; letter-spacing: .025em; text-transform: none; }
+.rsvp-alternatives .button svg { flex: none; width: 1rem; height: 1rem; }
 .rsvp-error { padding: .65rem .8rem; background: var(--blush-wash); border: 1px solid var(--line); color: var(--burgundy); font-size: .95rem; }
 .rsvp-success { text-align: center; padding: 1.2rem; background: var(--blush-wash); color: var(--burgundy); }
 .rsvp-success h3 { margin: .6rem 0; }
@@ -707,51 +709,6 @@ body:has(.lightbox[open]) { overflow: hidden; }
   outline-offset: -.48rem;
   padding: clamp(1.6rem, 5vw, 3.2rem);
 }
-.organizer-topbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: .5rem;
-}
-.organizer-logout {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  min-height: 2.25rem;
-}
-.invite-generator-header {
-  text-align: center;
-  margin-bottom: 1.85rem;
-}
-.invite-monogram-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 3.4rem;
-  height: 3.4rem;
-  margin-bottom: .55rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--burgundy);
-}
-.invite-generator-header .flourish {
-  display: flex;
-  justify-content: center;
-  margin-bottom: .55rem;
-}
-.invite-generator-header h1 {
-  margin: .35rem 0 .55rem;
-  font-family: var(--heading);
-  font-weight: 500;
-  font-size: clamp(2rem, 5vw, 2.85rem);
-  line-height: 1.05;
-  letter-spacing: -.03em;
-  color: var(--burgundy);
-}
-.invite-subtitle {
-  color: var(--cocoa-soft);
-  max-width: 28rem;
-  margin-inline: auto;
-  font-size: .96rem;
-}
 .invite-form {
   gap: 1rem;
 }
@@ -760,130 +717,14 @@ body:has(.lightbox[open]) { overflow: hidden; }
   font-size: .82rem;
   color: var(--cocoa-soft);
 }
-.invite-primary-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .65rem;
-}
-.invite-primary-actions .button-primary {
-  flex: 1 1 13rem;
-}
-.invite-primary-actions .button-outline {
-  flex: 0 1 auto;
-}
-.invite-status {
-  margin-top: 1rem;
-  padding: .65rem .85rem;
-  background: var(--blush-wash);
-  border: 1px solid var(--line);
-  color: var(--burgundy);
-  font-size: .9rem;
-  text-align: center;
-}
 .invite-result {
-  margin-top: 1.65rem;
-  padding-top: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  display: grid;
-  gap: 1.15rem;
-}
-.invite-result-header {
-  text-align: center;
-}
-.invite-guest-preview {
-  margin-top: .25rem;
-  font: 500 clamp(1.35rem, 3.6vw, 1.85rem)/1.28 var(--heading);
-  color: var(--burgundy);
-  overflow-wrap: anywhere;
-}
-.invite-url-group {
-  display: grid;
-  gap: .35rem;
-}
-.invite-url-label-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-}
-.invite-label {
-  font-size: .84rem;
-  font-weight: 550;
-  color: var(--cocoa);
-}
-.invite-preview-link {
-  min-height: 2rem;
-  font-size: .75rem;
-}
-.invite-url-box {
-  padding: .75rem .9rem;
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  overflow-x: auto;
-}
-.invite-url-text {
-  display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: .84rem;
-  line-height: 1.45;
-  color: var(--cocoa);
-  word-break: break-all;
-}
-.invite-actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
   gap: .65rem;
 }
-.invite-actions .button {
-  width: 100%;
-  padding-inline: .9rem;
-  font-size: .8rem;
-}
-.invite-message-preview {
-  border-top: 1px solid var(--line);
-  padding-top: .5rem;
-}
-.invite-message-preview summary {
-  cursor: pointer;
-  min-height: 2.5rem;
-  display: flex;
-  align-items: center;
-  color: var(--burgundy);
-  font-size: .9rem;
-  font-weight: 500;
-}
-.invite-message-preview pre {
-  margin: .5rem 0 0;
-  padding: .85rem;
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  color: var(--cocoa);
-  font: 400 .86rem/1.55 var(--body);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.invite-privacy-note {
-  margin-top: 1.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--blush);
-  color: var(--cocoa-soft);
-  font-size: .8rem;
-  line-height: 1.5;
-  text-align: center;
-  display: grid;
-  gap: .45rem;
-}
-.invite-auth-tip code {
-  padding: .1rem .3rem;
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  font-size: .78rem;
-}
-@media (max-width: 420px) {
-  .invite-primary-actions .button-outline {
-    width: 100%;
-  }
-}
+.invite-status { color: var(--burgundy); font-size: .85rem; text-align: center; }
+.invite-status:empty { margin-top: -.65rem; }
 
 /* His Story Meets Hers */
 .story-list > .first-encounter {

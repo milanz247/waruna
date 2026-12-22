@@ -1,46 +1,24 @@
 "use server";
 
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import {
-  ORGANIZER_COOKIE_NAME,
-  ORGANIZER_SESSION_MAX_AGE_SECONDS,
-  createOrganizerSessionToken,
-  isOrganizerAuthEnabled,
-  verifyOrganizerPassword,
-} from "@/lib/organizer-auth";
+import { DEFAULT_PRODUCTION_URL } from "@/config/wedding";
+import { validateGuestNameInput } from "@/lib/invitation";
+import { isInvitationGuestCount, signInvitation } from "@/lib/invitation-signature";
 
-export type LoginState = {
-  error?: string;
-};
+export type InvitationLinkState = { url?: string; error?: string };
 
-export async function loginOrganizerAction(_prevState: LoginState, formData: FormData): Promise<LoginState> {
-  if (!isOrganizerAuthEnabled()) {
-    redirect("/invite-guest");
+export async function generateInvitationAction(formData: FormData): Promise<InvitationLinkState> {
+  const guest = validateGuestNameInput(formData.get("guestName"));
+  if (!guest.ok) {
+    return { error: guest.error === "too_long"
+      ? "Enter a name of 80 characters or fewer."
+      : "Enter a valid guest or family name." };
   }
 
-  const candidate = String(formData.get("password") ?? "").trim();
-  if (!verifyOrganizerPassword(candidate)) {
-    return { error: "Incorrect organizer password. Please try again." };
-  }
+  const maxGuests = Number(formData.get("maxGuests"));
+  if (!isInvitationGuestCount(maxGuests)) return { error: "Choose a valid number of guests." };
 
-  const cookieStore = await cookies();
-  cookieStore.set(ORGANIZER_COOKIE_NAME, createOrganizerSessionToken(), {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/invite-guest",
-    maxAge: ORGANIZER_SESSION_MAX_AGE_SECONDS,
-  });
+  const signature = signInvitation(guest.name, maxGuests);
+  if (!signature) return { error: "Invitation signing is unavailable. Set INVITE_TOKEN_SECRET." };
 
-  redirect("/invite-guest");
-}
-
-export async function logoutOrganizerAction() {
-  const cookieStore = await cookies();
-  cookieStore.delete({
-    name: ORGANIZER_COOKIE_NAME,
-    path: "/invite-guest",
-  });
-  redirect("/invite-guest");
+  return { url: `${DEFAULT_PRODUCTION_URL}/guest/${encodeURIComponent(guest.name)}?count=${maxGuests}&sig=${signature}` };
 }
